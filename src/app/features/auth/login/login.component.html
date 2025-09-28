@@ -1,0 +1,103 @@
+<div class="flex items-center justify-center p-4 h-screen bg-cover">
+  <div
+    class="w-full max-w-sm bg-white rounded-xl shadow-2xl overflow-hidden p-6"
+    [formGroup]="loginForm"
+  >
+    <h2 class="text-xl font-bold text-center mb-6">Sign in</h2>
+
+    <p *ngIf="showLoginErrorMsg" class="text-red-500 text-sm mb-4 text-center font-semibold">
+      {{ showLoginErrorMsg() }}
+    </p>
+
+    <!-- Email / Mobile -->
+    <div class="mb-4">
+      <label for="email" class="sr-only">Email or Mobile No</label>
+      <div class="relative">
+        <input
+          id="email"
+          type="text"
+          placeholder="Email or Mobile No"
+          formControlName="username"
+          class="w-full py-3 pl-12 pr-4 text-gray-800 rounded-lg focus:outline-none focus:ring-1"
+          [ngClass]="
+            getFieldError(loginForm.get('username'), 'required')
+              ? 'border border-red-500 focus:ring-red-500'
+              : 'border border-gray-300 focus:ring-blue-500'
+          "
+        />
+        <i
+          class="fa-regular fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+        ></i>
+      </div>
+      <div
+        *ngIf="getFieldError(loginForm.get('username'), 'required')"
+        class="text-red-500 text-sm mt-1"
+      >
+        Email or Mobile No is required.
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-4">
+      <label for="password" class="sr-only">Password</label>
+      <div class="relative">
+        <input
+          id="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          placeholder="Password"
+          formControlName="password"
+          class="w-full py-3 pl-12 pr-4 text-gray-800 rounded-lg focus:outline-none focus:ring-1"
+          [ngClass]="
+            getFieldError(loginForm.get('password'), 'required')
+              ? 'border border-red-500 focus:ring-red-500'
+              : 'border border-gray-300 focus:ring-blue-500'
+          "
+        />
+        <i
+          class="fas fa-eye absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+          [ngClass]="showPassword() ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash'"
+        ></i>
+      </div>
+      <div
+        *ngIf="getFieldError(loginForm.get('password'), 'required')"
+        class="text-red-500 text-sm mt-1"
+      >
+        Password is required.
+      </div>
+      <div
+        *ngIf="getFieldError(loginForm.get('password'), 'minlength')"
+        class="text-red-500 text-sm mt-1"
+      >
+        Password must be at least 6 characters long.
+      </div>
+    </div>
+
+    <!-- Show Password -->
+    <div class="flex items-center mb-4 ml-1">
+      <input
+        id="show-password"
+        type="checkbox"
+        (change)="togglePassword()"
+        class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+      />
+      <label for="show-password" class="ml-2 text-sm text-gray-600 select-none">
+        Show Password
+      </label>
+    </div>
+
+    <!-- Forgot Password -->
+    <div class="mb-6 text-sm text-left">
+      <a href="#" class="text-blue-600 hover:text-blue-700 hover:underline">
+        Forgot your password?
+      </a>
+    </div>
+
+    <!-- Login Button -->
+    <button
+      (click)="onLogin()"
+      class="w-full py-3 px-4 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition duration-150 ease-in-out"
+    >
+      Log in
+    </button>
+  </div>
+</div>
